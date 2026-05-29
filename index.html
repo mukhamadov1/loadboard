@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Load Board · Матрица Эйзенхауэра</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Cambria',Georgia,serif;background:#FFF9EF;color:#000;min-height:100vh;}
+
+/* AUTH */
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF9EF;}
+.auth-card{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:14px;padding:40px;width:400px;max-width:95vw;text-align:center;}
+.auth-logo{font-family:'Cambria',Georgia,serif;font-size:28px;font-weight:700;color:#000;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.auth-logo-dot{width:10px;height:10px;border-radius:50%;background:#7F77DD;}
+.auth-subtitle{font-size:13px;color:#888070;margin-bottom:28px;font-style:italic;}
+.btn-google{width:100%;padding:12px 20px;border-radius:9px;border:1px solid #E0D8C8;background:#FFF9EF;color:#000;font-family:'Cambria',Georgia,serif;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .15s;}
+.btn-google:hover{background:#F5EDD8;border-color:#D0C8B8;}
+
+/* LAYOUT */
+.app-layout{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:220px;flex-shrink:0;background:#FDF4E3;border-right:1px solid #EDE4D0;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:50;}
+.sb-top{padding:18px 14px 14px;border-bottom:1px solid #EDE4D0;}
+.sb-brand{display:flex;align-items:center;gap:8px;}
+.sb-dot{width:8px;height:8px;border-radius:50%;background:#7F77DD;}
+.sb-name{font-size:15px;font-weight:700;color:#000;}
+.sb-tag{font-size:10px;color:#888070;font-style:italic;margin-top:3px;}
+.sb-nav{flex:1;padding:8px 6px;display:flex;flex-direction:column;gap:1px;overflow-y:auto;}
+.sb-sect{font-size:10px;color:#B0A898;text-transform:uppercase;letter-spacing:.7px;padding:8px 8px 4px;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:none;background:transparent;width:100%;text-align:left;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:all .15s;}
+.sb-item i{font-size:15px;color:#555;flex-shrink:0;}
+.sb-item:hover{background:#F5EDD8;}
+.sb-item.active{background:#EEEDFE;font-weight:700;}
+.sb-item.active i{color:#7F77DD;}
+.sb-badge{margin-left:auto;font-size:10px;background:#EDE4D0;color:#888070;padding:1px 7px;border-radius:20px;}
+.sb-item.active .sb-badge{background:#CECBF6;color:#3C3489;}
+.sb-sep{height:1px;background:#EDE4D0;margin:4px 6px;}
+.sb-bottom{padding:8px;border-top:1px solid #EDE4D0;}
+.sb-user{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .15s;}
+.sb-user:hover{background:#F5EDD8;}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#5046B8,#A89EEE);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
+.sb-uname{font-size:12px;font-weight:700;color:#000;}
+.sb-urole{font-size:10px;color:#888070;font-style:italic;}
+
+/* MAIN */
+.main-content{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid #EDE4D0;background:#FDF4E3;position:sticky;top:0;z-index:40;}
+.page-title{font-size:16px;font-weight:700;color:#000;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.btn-search{padding:7px 12px;border-radius:7px;border:1px solid #E0D8C8;background:#FFF9EF;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;}
+.btn-search:hover{background:#F5EDD8;}
+.btn-primary{padding:7px 16px;border-radius:7px;border:none;background:#7F77DD;color:#fff;font-size:13px;font-family:'Cambria',Georgia,serif;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .15s;}
+.btn-primary:hover{background:#6A63C4;}
+
+/* FILTERS */
+.filters-bar{display:flex;align-items:center;gap:8px;padding:9px 20px;border-bottom:1px solid #EDE4D0;background:#FDF4E3;}
+.filter-dropdown{position:relative;}
+.filter-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;border:1px solid #E0D8C8;background:#FFF9EF;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:all .15s;}
+.filter-btn:hover{background:#F5EDD8;border-color:#C8C0B0;}
+.filter-btn.active{border-color:#7F77DD;background:#EEEDFE;}
+.filter-btn i{font-size:13px;color:#555;}
+.dropdown-menu{position:absolute;top:calc(100% + 5px);left:0;background:#FFF9EF;border:1px solid #E0D8C8;border-radius:10px;padding:4px;min-width:180px;z-index:100;display:none;box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.dropdown-menu.open{display:block;}
+.dropdown-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:all .15s;}
+.dropdown-item:hover{background:#F5EDD8;}
+.dropdown-item.selected{background:#EEEDFE;font-weight:700;}
+.dropdown-item i{font-size:13px;color:#555;}
+.dropdown-sep{height:1px;background:#EDE4D0;margin:3px 0;}
+.dd-avatar{width:18px;height:18px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#3C3489;flex-shrink:0;}
+.filter-sep{width:1px;height:18px;background:#EDE4D0;}
+
+/* PAGE */
+.page-content{padding:16px 20px;flex:1;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* MATRIX */
+.axis-labels{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin-bottom:5px;}
+.axis-label{font-size:10px;color:#B0A898;text-transform:uppercase;letter-spacing:.7px;font-style:italic;display:flex;align-items:center;justify-content:center;gap:4px;}
+.matrix-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.quadrant{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:12px;padding:13px;min-height:200px;transition:border-color .2s;}
+.quadrant:hover{border-color:#D8CFC0;}
+.quadrant.drag-over{border-color:#7F77DD;background:#EEEDFE10;}
+.q-urgentimportant{border-top:2px solid #E24B4A;border-radius:0 0 12px 12px;}
+.q-noturgentimportant{border-top:2px solid #EF9F27;border-radius:0 0 12px 12px;}
+.q-urgentnotimportant{border-top:2px solid #378ADD;border-radius:0 0 12px 12px;}
+.q-noturgentnotimportant{border-top:2px solid #C8C0B0;border-radius:0 0 12px 12px;}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.q-title-row{display:flex;align-items:center;gap:6px;}
+.q-dot{width:6px;height:6px;border-radius:50%;}
+.q-title{font-size:13px;font-weight:700;color:#000;}
+.q-subtitle{font-size:10px;color:#B0A898;font-style:italic;margin-top:1px;}
+.q-meta{display:flex;align-items:center;gap:5px;}
+.q-count{font-size:10px;color:#A09888;background:#F0E8D8;padding:1px 7px;border-radius:20px;border:1px solid #E0D8C8;}
+.q-add{width:22px;height:22px;border-radius:5px;border:1px dashed #D8CFC0;background:transparent;color:#C0B8A8;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.q-add:hover{border-color:#7F77DD;color:#7F77DD;background:#EEEDFE;}
+.cards-list{display:flex;flex-direction:column;gap:5px;}
+
+/* CARDS */
+.task-card{background:#FFF9EF;border:1px solid #E8E0D0;border-radius:8px;padding:10px 12px;cursor:pointer;transition:all .15s;}
+.task-card:hover{border-color:#D0C8B8;transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.task-card.dragging{opacity:.4;}
+.card-title{font-size:13px;font-weight:500;color:#000;margin-bottom:6px;line-height:1.4;}
+.card-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.priority-badge{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;}
+.priority-high{background:#FCEBEB;color:#A32D2D;border:1px solid #F5C4C4;}
+.priority-medium{background:#FAEEDA;color:#854F0B;border:1px solid #F5D898;}
+.priority-low{background:#F0E8D8;color:#8A8278;border:1px solid #E0D8C8;}
+.card-deadline{font-size:11px;color:#B0A898;display:flex;align-items:center;gap:2px;font-style:italic;}
+.card-deadline.overdue{color:#A32D2D;}
+.card-deadline.soon{color:#854F0B;}
+.card-assignee-avatar{width:16px;height:16px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:8px;color:#3C3489;font-weight:700;margin-left:auto;flex-shrink:0;}
+.empty-state{display:flex;flex-direction:column;align-items:center;padding:20px 12px;color:#C8C0B0;}
+.empty-state i{font-size:20px;margin-bottom:4px;opacity:.5;}
+.empty-state span{font-size:11px;font-style:italic;}
+
+/* ANALYTICS */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;}
+.kpi-card{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:10px;padding:12px 14px;}
+.kpi-label{font-size:11px;color:#888070;margin-bottom:5px;display:flex;align-items:center;gap:4px;}
+.kpi-value{font-size:22px;font-weight:700;color:#000;}
+.kpi-sub{font-size:10px;color:#B0A898;margin-top:3px;font-style:italic;}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.chart-card{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:10px;padding:14px;}
+.chart-title{font-size:13px;font-weight:700;color:#000;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.bar-label{font-size:11px;color:#888070;width:90px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bar-track{flex:1;height:5px;background:#F0E8D8;border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;}
+.bar-val{font-size:11px;color:#888070;width:20px;text-align:right;flex-shrink:0;}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.team-card{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;}
+.team-avatar{width:48px;height:48px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#3C3489;}
+.team-name{font-size:14px;font-weight:700;color:#000;}
+.team-role{font-size:11px;color:#888070;font-style:italic;}
+.team-stats{display:flex;gap:12px;margin-top:3px;}
+.team-stat{font-size:11px;color:#888070;display:flex;align-items:center;gap:3px;}
+.team-stat b{color:#000;font-weight:700;}
+.team-add{border-style:dashed;cursor:pointer;min-height:120px;justify-content:center;}
+.team-add:hover{background:#F5EDD8;}
+
+/* LIST */
+.list-table{width:100%;border-collapse:collapse;font-size:13px;}
+.list-table th{text-align:left;padding:10px 14px;font-size:11px;color:#888070;font-weight:400;border-bottom:1px solid #EDE4D0;text-transform:uppercase;letter-spacing:.5px;}
+.list-table td{padding:10px 14px;border-bottom:1px solid #EDE4D0;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.list-table tr:hover td{background:#F5EDD8;}
+.list-table tr:last-child td{border-bottom:none;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#FFF9EF;border:1px solid #EDE4D0;border-radius:14px;padding:26px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto;}
+.modal-title{font-size:17px;font-weight:700;color:#000;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;}
+.modal-close{width:28px;height:28px;border-radius:7px;border:1px solid #E0D8C8;background:transparent;color:#888070;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.modal-close:hover{background:#F5EDD8;color:#000;}
+.form-group{margin-bottom:14px;}
+.form-label{display:block;font-size:11px;font-weight:700;color:#888070;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.form-input,.form-select,.form-textarea{width:100%;padding:9px 12px;background:#FDF4E3;border:1px solid #E0D8C8;border-radius:8px;color:#000;font-family:'Cambria',Georgia,serif;font-size:13px;outline:none;transition:border-color .15s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:#7F77DD;}
+.form-textarea{resize:vertical;min-height:75px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.q-selector{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.q-option{padding:9px 11px;border-radius:8px;border:1px solid #E0D8C8;background:#FDF4E3;cursor:pointer;text-align:left;transition:all .15s;}
+.q-option:hover{background:#F5EDD8;}
+.q-option.selected{border-color:#7F77DD;background:#EEEDFE;}
+.q-option-title{font-size:12px;font-weight:700;font-family:'Cambria',Georgia,serif;}
+.q-option-sub{font-size:10px;color:#888070;font-style:italic;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid #EDE4D0;}
+.btn-cancel{padding:8px 18px;border-radius:7px;border:1px solid #E0D8C8;background:transparent;color:#000;font-family:'Cambria',Georgia,serif;font-size:13px;cursor:pointer;transition:all .15s;}
+.btn-cancel:hover{background:#F5EDD8;}
+.btn-save{padding:8px 20px;border-radius:7px;border:none;background:#7F77DD;color:#fff;font-family:'Cambria',Georgia,serif;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s;}
+.btn-save:hover{background:#6A63C4;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:300;padding:12px 18px;border-radius:10px;background:#FDF4E3;border:1px solid #EDE4D0;font-family:'Cambria',Georgia,serif;font-size:13px;color:#000;box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(80px);opacity:0;transition:all .25s ease;display:flex;align-items:center;gap:8px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* LOADING */
+.loading{display:flex;align-items:center;justify-content:center;min-height:200px;color:#888070;gap:10px;font-style:italic;}
+.spinner{width:20px;height:20px;border:2px solid #E0D8C8;border-top-color:#7F77DD;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .2s;}
+  .sidebar.open{transform:translateX(0);}
+  .main-content{margin-left:0;}
+  .matrix-grid,.charts-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div class="auth-screen" id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">Load Board</div>
+    <div class="auth-subtitle">Матрица Эйзенхауэра для команды</div>
+    <button class="btn-google" onclick="signInWithGoogle()">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Войти через Google
+    </button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-dot"></div>
+      Load Board
+    </div>
+    <div class="nav-center">
+      <button class="nav-tab active" onclick="switchView('matrix', this)">Матрица</button>
+      <button class="nav-tab" onclick="switchView('list', this)">Список</button>
+    </div>
+    <div class="nav-right">
+      <button class="btn-add" onclick="openModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Новая задача
+      </button>
+      <div class="user-avatar" id="user-avatar" onclick="signOut()" title="Выйти">?</div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div>
+        <div class="page-title">Доска задач</div>
+        <div class="page-subtitle">Матрица Эйзенхауэра · расставляй приоритеты правильно</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip">Всего: <span id="stat-total">0</span></div>
+        <div class="stat-chip">🔴 <span id="stat-q1">0</span></div>
+        <div class="stat-chip">🟡 <span id="stat-q2">0</span></div>
+        <div class="stat-chip">🔵 <span id="stat-q3">0</span></div>
+        <div class="stat-chip">⚫ <span id="stat-q4">0</span></div>
+      </div>
+    </div>
+
+    <!-- MATRIX VIEW -->
+    <div id="matrix-view">
+      <div class="matrix-axis-h">
+        <div class="axis-label">🔥 Срочно</div>
+        <div class="axis-label">⏳ Не срочно</div>
+      </div>
+      <div class="matrix">
+        <!-- Q1 -->
+        <div class="quadrant q1" id="q-q1" ondragover="dragOver(event)" ondrop="drop(event,'q1')" ondragleave="dragLeave(event)">
+          <div class="q-header">
+            <div>
+              <div class="q-title-row">
+                <div class="q-dot"></div>
+                <div class="q-title">Сделать сейчас</div>
+              </div>
+              <div class="q-label">Срочно + Важно</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="q-count" id="count-q1">0</div>
+              <button class="q-add-btn" onclick="openModal('q1')">+</button>
+            </div>
+          </div>
+          <div class="cards-list" id="cards-q1"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quadrant q2" id="q-q2" ondragover="dragOver(event)" ondrop="drop(event,'q2')" ondragleave="dragLeave(event)">
+          <div class="q-header">
+            <div>
+              <div class="q-title-row">
+                <div class="q-dot"></div>
+                <div class="q-title">Запланировать</div>
+              </div>
+              <div class="q-label">Не срочно + Важно</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="q-count" id="count-q2">0</div>
+              <button class="q-add-btn" onclick="openModal('q2')">+</button>
+            </div>
+          </div>
+          <div class="cards-list" id="cards-q2"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quadrant q3" id="q-q3" ondragover="dragOver(event)" ondrop="drop(event,'q3')" ondragleave="dragLeave(event)">
+          <div class="q-header">
+            <div>
+              <div class="q-title-row">
+                <div class="q-dot"></div>
+                <div class="q-title">Делегировать</div>
+              </div>
+              <div class="q-label">Срочно + Не важно</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="q-count" id="count-q3">0</div>
+              <button class="q-add-btn" onclick="openModal('q3')">+</button>
+            </div>
+          </div>
+          <div class="cards-list" id="cards-q3"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quadrant q4" id="q-q4" ondragover="dragOver(event)" ondrop="drop(event,'q4')" ondragleave="dragLeave(event)">
+          <div class="q-header">
+            <div>
+              <div class="q-title-row">
+                <div class="q-dot"></div>
+                <div class="q-title">Удалить</div>
+              </div>
+              <div class="q-label">Не срочно + Не важно</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="q-count" id="count-q4">0</div>
+              <button class="q-add-btn" onclick="openModal('q4')">+</button>
+            </div>
+          </div>
+          <div class="cards-list" id="cards-q4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST VIEW -->
+    <div id="list-view" class="list-view">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th>Задача</th>
+              <th>Квадрант</th>
+              <th>Приоритет</th>
+              <th>Исполнитель</th>
+              <th>Дедлайн</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="list-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-title">
+      <span id="modal-title-text">Новая задача</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Название *</label>
+      <input class="form-input" id="f-title" placeholder="Что нужно сделать?" maxlength="100">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Описание</label>
+      <textarea class="form-textarea" id="f-desc" placeholder="Подробности задачи..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Квадрант</label>
+      <div class="quadrant-selector">
+        <button class="q-option selected" data-q="q1" onclick="selectQ('q1')">
+          <div class="q-option-title" style="color:#FF4444">🔴 Сделать сейчас</div>
+          <div class="q-option-sub">Срочно + Важно</div>
+        </button>
+        <button class="q-option" data-q="q2" onclick="selectQ('q2')">
+          <div class="q-option-title" style="color:#F59E0B">🟡 Запланировать</div>
+          <div class="q-option-sub">Не срочно + Важно</div>
+        </button>
+        <button class="q-option" data-q="q3" onclick="selectQ('q3')">
+          <div class="q-option-title" style="color:#3B82F6">🔵 Делегировать</div>
+          <div class="q-option-sub">Срочно + Не важно</div>
+        </button>
+        <button class="q-option" data-q="q4" onclick="selectQ('q4')">
+          <div class="q-option-title" style="color:#6B7280">⚫ Удалить</div>
+          <div class="q-option-sub">Не срочно + Не важно</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Приоритет</label>
+        <select class="form-select" id="f-priority">
+          <option value="high">🔴 Высокий</option>
+          <option value="medium" selected>🟡 Средний</option>
+          <option value="low">⚫ Низкий</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Дедлайн</label>
+        <input class="form-input" type="date" id="f-deadline">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Исполнитель</label>
+      <input class="form-input" id="f-assignee" placeholder="Имя или email">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+      <button class="btn-save" onclick="saveTask()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut as fbSignOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA0UGLiHelNnDXQy--QSHAamvc30iMOpuY",
+  authDomain: "load-board-c5b7f.firebaseapp.com",
+  projectId: "load-board-c5b7f",
+  storageBucket: "load-board-c5b7f.firebasestorage.app",
+  messagingSenderId: "174355818689",
+  appId: "1:174355818689:web:c218c6b44031374e550c40"
+};
+
+const app  = initializeApp(firebaseConfig);
+const db   = getFirestore(app);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+// ── AUTH ──────────────────────────────────────
+window.signInWithGoogle = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch(e) {
+    showToast('❌ Ошибка входа: ' + e.message);
+  }
+};
+
+window.signOut = async () => {
+  if (!confirm('Выйти из аккаунта?')) return;
+  await fbSignOut(auth);
+};
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    const initials = user.displayName?.split(' ').map(n=>n[0]).join('').slice(0,2) || '?';
+    document.getElementById('user-avatar').textContent = initials;
+    document.getElementById('user-avatar').title = user.displayName + ' · Нажми чтобы выйти';
+    loadTasks();
+  } else {
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('app').style.display = 'none';
+  }
+});
+
+// ── TASKS ─────────────────────────────────────
+let tasks = {};
+let editingId = null;
+let selectedQ = 'q1';
+let draggingId = null;
+
+function loadTasks() {
+  const q = query(collection(db, 'tasks'), orderBy('createdAt', 'desc'));
+  onSnapshot(q, snapshot => {
+    tasks = {};
+    snapshot.forEach(d => { tasks[d.id] = { id: d.id, ...d.data() }; });
+    renderAll();
+  });
+}
+
+function renderAll() {
+  ['q1','q2','q3','q4'].forEach(q => {
+    const list = document.getElementById('cards-' + q);
+    const qtasks = Object.values(tasks).filter(t => t.quadrant === q);
+    document.getElementById('count-' + q).textContent = qtasks.length;
+    list.innerHTML = qtasks.length === 0
+      ? `<div class="empty-state"><div class="empty-icon">${{q1:'🎯',q2:'📅',q3:'🤝',q4:'🗑️'}[q]}</div><div class="empty-text">Нет задач</div></div>`
+      : qtasks.map(t => renderCard(t)).join('');
+  });
+
+  // stats
+  const all = Object.values(tasks);
+  document.getElementById('stat-total').textContent = all.length;
+  ['q1','q2','q3','q4'].forEach(q => {
+    document.getElementById('stat-' + q).textContent = all.filter(t=>t.quadrant===q).length;
+  });
+
+  // list view
+  renderList();
+}
+
+function renderCard(t) {
+  const now = new Date(); now.setHours(0,0,0,0);
+  let deadlineHtml = '';
+  if (t.deadline) {
+    const d = new Date(t.deadline);
+    const diff = Math.round((d - now) / 86400000);
+    const cls = diff < 0 ? 'overdue' : diff <= 2 ? 'soon' : '';
+    const label = diff < 0 ? `просрочено ${Math.abs(diff)}д` : diff === 0 ? 'сегодня' : diff === 1 ? 'завтра' : `${diff}д`;
+    deadlineHtml = `<span class="card-deadline ${cls}">📅 ${label}</span>`;
+  }
+  const assigneeHtml = t.assignee
+    ? `<div class="card-assignee"><div class="assignee-avatar">${t.assignee[0].toUpperCase()}</div>${t.assignee}</div>`
+    : '';
+  return `
+    <div class="card" draggable="true"
+      ondragstart="dragStart(event,'${t.id}')"
+      ondragend="dragEnd(event)"
+      onclick="editTask('${t.id}')">
+      <div class="card-actions">
+        <button class="card-btn delete" onclick="deleteTask(event,'${t.id}')">✕</button>
+      </div>
+      <div class="card-title">${escHtml(t.title)}</div>
+      <div class="card-meta">
+        <span class="card-badge priority-${t.priority||'medium'}">${{high:'Высокий',medium:'Средний',low:'Низкий'}[t.priority||'medium']}</span>
+        ${deadlineHtml}
+        ${assigneeHtml}
+      </div>
+    </div>`;
+}
+
+function renderList() {
+  const tbody = document.getElementById('list-tbody');
+  const all = Object.values(tasks).sort((a,b) => {
+    const qo = {q1:0,q2:1,q3:2,q4:3};
+    return qo[a.quadrant] - qo[b.quadrant];
+  });
+  const qLabels = {q1:'🔴 Сделать сейчас',q2:'🟡 Запланировать',q3:'🔵 Делегировать',q4:'⚫ Удалить'};
+  tbody.innerHTML = all.map(t => `
+    <tr style="cursor:pointer" onclick="editTask('${t.id}')">
+      <td>${escHtml(t.title)}</td>
+      <td><span style="font-size:12px">${qLabels[t.quadrant]}</span></td>
+      <td><span class="card-badge priority-${t.priority||'medium'}">${{high:'Высокий',medium:'Средний',low:'Низкий'}[t.priority||'medium']}</span></td>
+      <td style="color:var(--text2)">${t.assignee||'—'}</td>
+      <td style="color:var(--text2)">${t.deadline||'—'}</td>
+      <td><button class="card-btn delete" onclick="deleteTask(event,'${t.id}')">✕</button></td>
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--text3);padding:32px">Задач пока нет</td></tr>';
+}
+
+// ── MODAL ─────────────────────────────────────
+window.openModal = (q = 'q1') => {
+  editingId = null;
+  selectedQ = q;
+  document.getElementById('modal-title-text').textContent = 'Новая задача';
+  document.getElementById('f-title').value = '';
+  document.getElementById('f-desc').value = '';
+  document.getElementById('f-priority').value = 'medium';
+  document.getElementById('f-deadline').value = '';
+  document.getElementById('f-assignee').value = '';
+  selectQ(q);
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('f-title').focus();
+};
+
+window.closeModal = () => {
+  document.getElementById('modal').classList.remove('open');
+  editingId = null;
+};
+
+window.closeModalOutside = (e) => {
+  if (e.target === document.getElementById('modal')) closeModal();
+};
+
+window.selectQ = (q) => {
+  selectedQ = q;
+  document.querySelectorAll('.q-option').forEach(el => {
+    el.classList.toggle('selected', el.dataset.q === q);
+  });
+};
+
+window.saveTask = async () => {
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) { showToast('⚠️ Введи название задачи'); return; }
+
+  const data = {
+    title,
+    desc:     document.getElementById('f-desc').value.trim(),
+    quadrant: selectedQ,
+    priority: document.getElementById('f-priority').value,
+    deadline: document.getElementById('f-deadline').value,
+    assignee: document.getElementById('f-assignee').value.trim(),
+    updatedAt: serverTimestamp(),
+  };
+
+  try {
+    if (editingId) {
+      await updateDoc(doc(db, 'tasks', editingId), data);
+      showToast('✅ Задача обновлена');
+    } else {
+      data.createdAt = serverTimestamp();
+      await addDoc(collection(db, 'tasks'), data);
+      showToast('✅ Задача добавлена');
+    }
+    closeModal();
+  } catch(e) {
+    showToast('❌ Ошибка: ' + e.message);
+  }
+};
+
+window.editTask = (id) => {
+  const t = tasks[id]; if (!t) return;
+  editingId = id;
+  document.getElementById('modal-title-text').textContent = 'Редактировать задачу';
+  document.getElementById('f-title').value    = t.title || '';
+  document.getElementById('f-desc').value     = t.desc  || '';
+  document.getElementById('f-priority').value = t.priority || 'medium';
+  document.getElementById('f-deadline').value = t.deadline || '';
+  document.getElementById('f-assignee').value = t.assignee || '';
+  selectQ(t.quadrant || 'q1');
+  document.getElementById('modal').classList.add('open');
+};
+
+window.deleteTask = async (e, id) => {
+  e.stopPropagation();
+  if (!confirm('Удалить задачу?')) return;
+  try {
+    await deleteDoc(doc(db, 'tasks', id));
+    showToast('🗑️ Задача удалена');
+  } catch(err) {
+    showToast('❌ Ошибка удаления');
+  }
+};
+
+// ── DRAG & DROP ───────────────────────────────
+window.dragStart = (e, id) => {
+  draggingId = id;
+  e.dataTransfer.effectAllowed = 'move';
+  setTimeout(() => { const el = e.target; if(el) el.classList.add('dragging'); }, 0);
+};
+
+window.dragEnd = (e) => {
+  e.target.classList.remove('dragging');
+  document.querySelectorAll('.quadrant').forEach(q => q.classList.remove('drag-over'));
+};
+
+window.dragOver = (e) => {
+  e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+  e.currentTarget.classList.add('drag-over');
+};
+
+window.dragLeave = (e) => {
+  e.currentTarget.classList.remove('drag-over');
+};
+
+window.drop = async (e, q) => {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!draggingId || tasks[draggingId]?.quadrant === q) return;
+  try {
+    await updateDoc(doc(db, 'tasks', draggingId), { quadrant: q, updatedAt: serverTimestamp() });
+    showToast('✅ Задача перемещена');
+  } catch(err) {
+    showToast('❌ Ошибка перемещения');
+  }
+  draggingId = null;
+};
+
+// ── VIEW SWITCH ───────────────────────────────
+window.switchView = (view, btn) => {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('matrix-view').style.display = view === 'matrix' ? 'block' : 'none';
+  document.getElementById('list-view').style.display   = view === 'list'   ? 'block' : 'none';
+};
+
+// ── UTILS ─────────────────────────────────────
+function escHtml(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openModal(); }
+});
+</script>
+</body>
+</html>
