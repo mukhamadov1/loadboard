@@ -6,156 +6,151 @@
 <title>Load Board · Матрица Эйзенхауэра</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Cambria',Georgia,serif;background:#FFF9EF;color:#000;min-height:100vh;}
-.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF9EF;}
-.auth-card{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:14px;padding:40px;width:380px;max-width:95vw;text-align:center;}
+body{font-family:'Cambria',Georgia,serif;background:linear-gradient(135deg,#FFF9EF 0%,#F5EDD8 50%,#EDE4D0 100%);background-attachment:fixed;color:#000;min-height:100vh;}
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;}
+.auth-card{background:rgba(255,253,245,.95);border:1px solid rgba(255,255,255,.8);border-radius:18px;padding:40px;width:380px;max-width:95vw;text-align:center;backdrop-filter:blur(12px);}
 .auth-title{font-size:26px;font-weight:700;color:#000;margin-bottom:6px;}
 .auth-sub{font-size:13px;color:#888070;margin-bottom:28px;font-style:italic;}
-.btn-google{width:100%;padding:12px 20px;border-radius:9px;border:1px solid #E0D8C8;background:#FFF9EF;color:#000;font-family:'Cambria',Georgia,serif;font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .15s;}
-.btn-google:hover{background:#F5EDD8;}
+.btn-google{width:100%;padding:12px 20px;border-radius:20px;border:1.5px solid #000;background:transparent;color:#000;font-family:'Cambria',Georgia,serif;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .15s;}
+.btn-google:hover{background:#000;color:#fff;}
 .layout{display:flex;min-height:100vh;}
-.sb{width:220px;flex-shrink:0;background:#FDF4E3;border-right:1px solid #EDE4D0;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:50;}
-.sb-top{padding:18px 14px 14px;border-bottom:1px solid #EDE4D0;}
-.sb-brand{display:flex;align-items:center;gap:8px;}
-.sb-dot{width:8px;height:8px;border-radius:50%;background:#7F77DD;}
-.sb-name{font-size:15px;font-weight:700;color:#000;}
-.sb-tag{font-size:10px;color:#888070;font-style:italic;margin-top:3px;}
-.sb-nav{flex:1;padding:8px 6px;overflow-y:auto;}
-.sb-sect{font-size:10px;color:#B0A898;text-transform:uppercase;letter-spacing:.7px;padding:8px 8px 4px;}
-.sb-btn{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:none;background:transparent;width:100%;text-align:left;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:all .15s;}
-.sb-btn i{font-size:15px;color:#555;flex-shrink:0;}
-.sb-btn:hover{background:#F5EDD8;}
-.sb-btn.act{background:#EEEDFE;font-weight:700;}
-.sb-btn.act i{color:#7F77DD;}
-.sb-cnt{margin-left:auto;font-size:10px;background:#EDE4D0;color:#888070;padding:1px 7px;border-radius:20px;}
-.sb-btn.act .sb-cnt{background:#CECBF6;color:#3C3489;}
-.sb-sep{height:1px;background:#EDE4D0;margin:4px 6px;}
-.sb-foot{padding:8px;border-top:1px solid #EDE4D0;}
-.sb-user{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .15s;}
-.sb-user:hover{background:#F5EDD8;}
-.sb-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#5046B8,#A89EEE);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
-.sb-uname{font-size:12px;font-weight:700;color:#000;}
-.sb-urole{font-size:10px;color:#888070;font-style:italic;}
-.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #EDE4D0;background:#FDF4E3;position:sticky;top:0;z-index:40;}
-.pg-title{font-size:16px;font-weight:700;color:#000;}
-.tb-right{display:flex;align-items:center;gap:8px;}
-.btn-outline{padding:7px 12px;border-radius:7px;border:1px solid #E0D8C8;background:#FFF9EF;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .15s;}
-.btn-outline:hover{background:#F5EDD8;}
-.btn-primary{padding:7px 16px;border-radius:7px;border:none;background:#7F77DD;color:#fff;font-size:13px;font-family:'Cambria',Georgia,serif;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .15s;}
-.btn-primary:hover{background:#6A63C4;}
-.fbar{display:flex;align-items:center;gap:8px;padding:9px 20px;border-bottom:1px solid #EDE4D0;background:#FDF4E3;}
+.sb{width:54px;flex-shrink:0;background:linear-gradient(180deg,#1A1A2E 0%,#2D2B55 100%);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:4px;position:fixed;top:0;left:0;height:100vh;z-index:50;border-radius:0 18px 18px 0;}
+.sb-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#7F77DD,#D4537E);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;margin-bottom:14px;cursor:pointer;}
+.sb-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;color:rgba(255,255,255,.3);}
+.sb-ico:hover,.sb-ico.act{background:rgba(255,255,255,.1);color:#C4BFEE;}
+.sb-ico i{font-size:18px;}
+.sb-div{width:22px;height:1px;background:rgba(255,255,255,.08);margin:4px 0;}
+.sb-foot{margin-top:auto;}
+.sb-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7F77DD,#D4537E);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;}
+.main{margin-left:54px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.5);position:sticky;top:0;z-index:40;}
+.tb-left{display:flex;align-items:center;gap:10px;}
+.pg-title{font-size:15px;font-weight:700;color:#000;}
+.pg-badge{font-size:10px;background:linear-gradient(135deg,#2D2B55,#1A1A2E);color:#C4BFEE;padding:3px 10px;border-radius:20px;font-weight:600;}
+.btn-primary{padding:8px 18px;border-radius:20px;border:1.5px solid #000;background:transparent;color:#000;font-size:12px;font-family:'Cambria',Georgia,serif;font-weight:700;cursor:pointer;transition:all .15s;}
+.btn-primary:hover{background:#000;color:#fff;}
+.fbar{display:flex;align-items:center;gap:8px;padding:9px 22px;background:rgba(255,255,255,.4);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.4);}
 .fd{position:relative;}
-.fd-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;border:1px solid #E0D8C8;background:#FFF9EF;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:all .15s;}
-.fd-btn:hover{background:#F5EDD8;}
-.fd-btn.on{border-color:#7F77DD;background:#EEEDFE;}
-.dd{position:absolute;top:calc(100% + 5px);left:0;background:#FFF9EF;border:1px solid #E0D8C8;border-radius:10px;padding:4px;min-width:180px;z-index:100;display:none;box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.fd-btn{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;border:1.5px solid #000;background:transparent;font-size:12px;font-family:'Cambria',Georgia,serif;color:#000;font-weight:600;cursor:pointer;transition:all .15s;}
+.fd-btn:hover,.fd-btn.on{background:#000;color:#fff;}
+.dd{position:absolute;top:calc(100% + 5px);left:0;background:rgba(255,253,245,.97);border:1px solid #E0D8C8;border-radius:12px;padding:4px;min-width:188px;z-index:100;display:none;box-shadow:0 4px 20px rgba(0,0,0,.12);backdrop-filter:blur(8px);}
 .dd.open{display:block;}
-.dd-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:all .15s;}
-.dd-item:hover{background:#F5EDD8;}
-.dd-item.sel{background:#EEEDFE;font-weight:700;}
+.dd-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:background .15s;}
+.dd-item:hover{background:rgba(237,228,208,.6);}
+.dd-item.sel{background:#000;color:#fff;}
 .dd-sep{height:1px;background:#EDE4D0;margin:3px 0;}
-.dd-av{width:18px;height:18px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#3C3489;flex-shrink:0;}
-.f-sep{width:1px;height:18px;background:#EDE4D0;}
-.content{padding:16px 20px;flex:1;}
+.dd-av{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#2D2B55,#7F77DD);display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;flex-shrink:0;}
+.f-sep{width:1px;height:18px;background:rgba(0,0,0,.12);}
+.content{padding:16px 22px;flex:1;}
 .page{display:none;}.page.act{display:block;}
-.ax-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin-bottom:5px;}
-.ax{font-size:10px;color:#B0A898;text-transform:uppercase;letter-spacing:.7px;font-style:italic;}
+.ax-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin-bottom:6px;}
+.ax{font-size:10px;color:#888070;text-transform:uppercase;letter-spacing:.8px;font-style:italic;}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.q{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:12px;padding:12px;min-height:200px;transition:border-color .2s;}
-.q:hover{border-color:#D8CFC0;}
-.q.drag-over{border-color:#7F77DD;background:#EEEDFE20;}
-.q1{border-top:2px solid #E24B4A;border-radius:0 0 12px 12px;}
-.q2{border-top:2px solid #EF9F27;border-radius:0 0 12px 12px;}
-.q3{border-top:2px solid #378ADD;border-radius:0 0 12px 12px;}
-.q4{border-top:2px solid #C8C0B0;border-radius:0 0 12px 12px;}
+.q{border-radius:18px;padding:14px;min-height:200px;transition:all .2s;backdrop-filter:blur(4px);}
+.q.drag-over{transform:scale(1.01);}
+.q1{background:rgba(254,240,240,.85);border:1px solid rgba(245,196,196,.6);}
+.q2{background:rgba(255,248,236,.85);border:1px solid rgba(245,216,152,.6);}
+.q3{background:rgba(238,244,253,.85);border:1px solid rgba(181,212,244,.6);}
+.q4{background:rgba(244,243,248,.85);border:1px solid rgba(211,209,199,.6);}
 .qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.qh-left{display:flex;align-items:center;gap:6px;}
-.qdot{width:6px;height:6px;border-radius:50%;}
-.qt{font-size:13px;font-weight:700;color:#000;}
-.qs{font-size:10px;color:#B0A898;font-style:italic;margin-top:1px;}
-.qh-right{display:flex;align-items:center;gap:5px;}
-.qcnt{font-size:10px;color:#A09888;background:#F0E8D8;padding:1px 7px;border-radius:20px;border:1px solid #E0D8C8;}
-.qadd{width:22px;height:22px;border-radius:5px;border:1px dashed #D8CFC0;background:transparent;color:#C0B8A8;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-.qadd:hover{border-color:#7F77DD;color:#7F77DD;background:#EEEDFE;}
+.ql{display:flex;align-items:center;gap:7px;}
+.qdot{width:8px;height:8px;border-radius:50%;}
+.qt{font-size:12px;font-weight:700;}
+.qcnt{font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.8);font-weight:600;}
 .cards{display:flex;flex-direction:column;gap:5px;}
-.card{background:#FFF9EF;border:1px solid #E8E0D0;border-radius:8px;padding:10px 12px;cursor:pointer;transition:all .15s;}
-.card:hover{border-color:#D0C8B8;transform:translateY(-1px);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.card{background:rgba(255,255,255,.85);border-radius:10px;padding:10px 12px;cursor:pointer;border:1px solid rgba(255,255,255,.7);transition:all .15s;backdrop-filter:blur(4px);}
+.card:hover{background:#fff;transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08);}
 .card.dragging{opacity:.4;}
-.card-title{font-size:13px;font-weight:500;color:#000;margin-bottom:6px;line-height:1.4;}
-.card-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
-.badge{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;}
-.p-high{background:#FCEBEB;color:#A32D2D;border:1px solid #F5C4C4;}
-.p-medium{background:#FAEEDA;color:#854F0B;border:1px solid #F5D898;}
-.p-low{background:#F0E8D8;color:#8A8278;border:1px solid #E0D8C8;}
-.dl{font-size:11px;color:#B0A898;font-style:italic;}
-.dl.r{color:#A32D2D;}.dl.a{color:#854F0B;}
-.c-av{width:16px;height:16px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:8px;color:#3C3489;font-weight:700;margin-left:auto;flex-shrink:0;}
-.empty{display:flex;flex-direction:column;align-items:center;padding:24px 12px;color:#C8C0B0;}
-.empty i{font-size:22px;margin-bottom:5px;opacity:.4;}
+.card-title{font-size:12px;font-weight:600;color:#000;margin-bottom:5px;line-height:1.4;}
+.card-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.badge{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:600;}
+.dl{font-size:10px;font-style:italic;}
+.c-av{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#2D2B55,#7F77DD);display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:700;margin-left:auto;flex-shrink:0;}
+.empty{display:flex;flex-direction:column;align-items:center;padding:28px 12px;color:rgba(0,0,0,.2);}
+.empty i{font-size:24px;margin-bottom:6px;}
 .empty span{font-size:11px;font-style:italic;}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;}
-.kpi{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:10px;padding:12px 14px;}
-.kpi-l{font-size:11px;color:#888070;margin-bottom:4px;}
-.kpi-v{font-size:22px;font-weight:700;color:#000;}
-.kpi-s{font-size:10px;color:#B0A898;font-style:italic;margin-top:2px;}
-.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
-.cc{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:10px;padding:14px;}
-.ct{font-size:13px;font-weight:700;color:#000;margin-bottom:10px;}
-.brow{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px;}
+.kpi{background:rgba(255,253,245,.85);border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:14px;backdrop-filter:blur(8px);}
+.kpi-l{font-size:11px;color:#888070;margin-bottom:5px;}
+.kpi-v{font-size:24px;font-weight:700;color:#000;}
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.cc{background:rgba(255,253,245,.85);border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:14px;backdrop-filter:blur(8px);}
+.ct{font-size:13px;font-weight:700;color:#000;margin-bottom:12px;}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
 .blbl{font-size:11px;color:#888070;width:90px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.btrack{flex:1;height:5px;background:#F0E8D8;border-radius:3px;overflow:hidden;}
-.bfill{height:100%;border-radius:3px;}
+.btrack{flex:1;height:5px;background:rgba(0,0,0,.08);border-radius:3px;overflow:hidden;}
+.bfill{height:100%;border-radius:3px;transition:width .4s;}
 .bval{font-size:11px;color:#888070;width:20px;text-align:right;flex-shrink:0;}
-.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
-.team-card{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;}
-.team-av{width:48px;height:48px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#3C3489;}
+.list-wrap{background:rgba(255,253,245,.85);border:1px solid rgba(255,255,255,.7);border-radius:14px;overflow:hidden;backdrop-filter:blur(8px);}
+.ltbl{width:100%;border-collapse:collapse;font-size:13px;}
+.ltbl th{text-align:left;padding:10px 14px;font-size:10px;color:#888070;font-weight:400;border-bottom:1px solid rgba(237,228,208,.8);text-transform:uppercase;letter-spacing:.5px;}
+.ltbl td{padding:10px 14px;border-bottom:1px solid rgba(237,228,208,.6);color:#000;}
+.ltbl tr:last-child td{border-bottom:none;}
+.ltbl tr:hover td{background:rgba(237,228,208,.4);cursor:pointer;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+.team-card{background:rgba(255,253,245,.85);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;backdrop-filter:blur(8px);}
+.team-av2{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#2D2B55,#7F77DD);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;}
 .team-name{font-size:14px;font-weight:700;color:#000;}
 .team-role{font-size:11px;color:#888070;font-style:italic;}
-.team-stats{display:flex;gap:12px;}
+.team-stats{display:flex;gap:14px;}
 .team-stat{font-size:11px;color:#888070;}
 .team-stat b{color:#000;}
-.list-wrap{background:#FDF4E3;border:1px solid #EDE4D0;border-radius:10px;overflow:hidden;}
-.ltbl{width:100%;border-collapse:collapse;font-size:13px;}
-.ltbl th{text-align:left;padding:10px 14px;font-size:11px;color:#888070;font-weight:400;border-bottom:1px solid #EDE4D0;text-transform:uppercase;letter-spacing:.5px;}
-.ltbl td{padding:10px 14px;border-bottom:1px solid #EDE4D0;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.ltbl tr:hover td{background:#F5EDD8;}
-.ltbl tr:last-child td{border-bottom:none;}
-.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;}
+.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.3);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;}
 .modal-bg.open{display:flex;}
-.modal{background:#FFF9EF;border:1px solid #EDE4D0;border-radius:14px;padding:26px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto;}
-.modal-head{font-size:17px;font-weight:700;color:#000;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;}
-.modal-x{width:28px;height:28px;border-radius:7px;border:1px solid #E0D8C8;background:transparent;color:#888070;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
-.modal-x:hover{background:#F5EDD8;color:#000;}
+.modal{background:rgba(255,253,245,.98);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:26px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.12);}
+.modal-head{font-size:17px;font-weight:700;color:#000;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;}
+.modal-x{width:28px;height:28px;border-radius:9px;border:1.5px solid #000;background:transparent;color:#000;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.modal-x:hover{background:#000;color:#fff;}
 .fg{margin-bottom:14px;}
-.flbl{display:block;font-size:11px;font-weight:700;color:#888070;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
-.finput,.fsel,.ftxt{width:100%;padding:9px 12px;background:#FDF4E3;border:1px solid #E0D8C8;border-radius:8px;color:#000;font-family:'Cambria',Georgia,serif;font-size:13px;outline:none;transition:border-color .15s;}
-.finput:focus,.fsel:focus,.ftxt:focus{border-color:#7F77DD;}
-.ftxt{resize:vertical;min-height:75px;}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.q-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.qopt{padding:9px 11px;border-radius:8px;border:1px solid #E0D8C8;background:#FDF4E3;cursor:pointer;text-align:left;transition:all .15s;}
-.qopt:hover{background:#F5EDD8;}
-.qopt.sel{border-color:#7F77DD;background:#EEEDFE;}
-.qopt-t{font-size:12px;font-weight:700;font-family:'Cambria',Georgia,serif;}
-.qopt-s{font-size:10px;color:#888070;font-style:italic;}
-.modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid #EDE4D0;}
-.btn-cancel{padding:8px 18px;border-radius:7px;border:1px solid #E0D8C8;background:transparent;color:#000;font-family:'Cambria',Georgia,serif;font-size:13px;cursor:pointer;}
-.btn-cancel:hover{background:#F5EDD8;}
-.btn-save{padding:8px 20px;border-radius:7px;border:none;background:#7F77DD;color:#fff;font-family:'Cambria',Georgia,serif;font-size:13px;font-weight:700;cursor:pointer;}
-.btn-save:hover{background:#6A63C4;}
-.toast{position:fixed;bottom:24px;right:24px;z-index:300;padding:12px 18px;border-radius:10px;background:#FDF4E3;border:1px solid #EDE4D0;font-family:'Cambria',Georgia,serif;font-size:13px;color:#000;box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(80px);opacity:0;transition:all .25s ease;}
+.flbl{display:block;font-size:10px;font-weight:700;color:#888070;margin-bottom:5px;text-transform:uppercase;letter-spacing:.6px;}
+.fi{width:100%;padding:10px 13px;background:rgba(253,244,227,.7);border:1px solid #E0D8C8;border-radius:10px;color:#000;font-family:'Cambria',Georgia,serif;font-size:13px;outline:none;transition:border-color .15s;}
+.fi:focus{border-color:#000;}
+.ftxt{resize:vertical;min-height:70px;}
+.collapse-row{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:rgba(253,244,227,.7);border:1px solid #E0D8C8;border-radius:10px;cursor:pointer;transition:border-radius .2s;}
+.collapse-row.open{border-radius:10px 10px 0 0;}
+.collapse-row .left{display:flex;align-items:center;gap:8px;font-size:13px;color:#000;}
+.collapse-row .arrow{font-size:11px;color:#888070;transition:transform .2s;}
+.collapse-row.open .arrow{transform:rotate(180deg);}
+.collapse-body{background:rgba(253,244,227,.5);border:1px solid #E0D8C8;border-top:none;border-radius:0 0 10px 10px;max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.collapse-body.open{max-height:320px;}
+.collapse-inner{padding:12px 13px;}
+.dp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.dp-title{font-size:13px;font-weight:700;color:#000;}
+.dp-nav{width:24px;height:24px;border-radius:7px;border:1.5px solid #000;background:transparent;cursor:pointer;font-size:14px;color:#000;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.dp-nav:hover{background:#000;color:#fff;}
+.dp-grid-h{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-bottom:4px;}
+.dp-dh{font-size:10px;color:#B0A898;text-align:center;padding:2px 0;}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.dp-d{font-size:12px;text-align:center;padding:6px 2px;border-radius:8px;cursor:pointer;color:#000;transition:all .15s;}
+.dp-d:hover:not(.past):not(.empty){background:rgba(237,228,208,.7);}
+.dp-d.today{font-weight:700;background:rgba(237,228,208,.8);}
+.dp-d.sel{background:linear-gradient(135deg,#2D2B55,#7F77DD)!important;color:#fff!important;}
+.dp-d.past{color:#D3D1C7;cursor:not-allowed;}
+.dp-d.empty{pointer-events:none;}
+.dp-hint{font-size:11px;color:#888070;text-align:center;margin-top:8px;font-style:italic;min-height:16px;}
+.dp-manual{margin-top:10px;padding-top:10px;border-top:1px solid #EDE4D0;display:flex;align-items:center;gap:8px;}
+.dp-manual-label{font-size:11px;color:#888070;white-space:nowrap;}
+.dp-manual-input{flex:1;padding:7px 10px;background:rgba(255,255,255,.7);border:1px solid #E0D8C8;border-radius:8px;font-family:'Cambria',Georgia,serif;font-size:12px;outline:none;color:#000;}
+.assign-search-inp{width:100%;padding:9px 13px;background:transparent;border:none;border-bottom:1px solid #EDE4D0;font-family:'Cambria',Georgia,serif;font-size:13px;outline:none;color:#000;}
+.assign-list{max-height:140px;overflow-y:auto;}
+.assign-item{display:flex;align-items:center;gap:8px;padding:9px 13px;cursor:pointer;font-size:13px;color:#000;font-family:'Cambria',Georgia,serif;transition:background .15s;}
+.assign-item:hover{background:rgba(237,228,208,.5);}
+.assign-av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#2D2B55,#7F77DD);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;}
+.assign-empty{padding:12px 13px;font-size:12px;color:#B0A898;font-style:italic;}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid #EDE4D0;}
+.btn-cancel{padding:8px 20px;border-radius:20px;border:1.5px solid #000;background:transparent;color:#000;font-family:'Cambria',Georgia,serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
+.btn-cancel:hover{background:#000;color:#fff;}
+.btn-save{padding:8px 24px;border-radius:20px;border:1.5px solid #000;background:transparent;color:#000;font-family:'Cambria',Georgia,serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
+.btn-save:hover{background:#000;color:#fff;}
+.toast{position:fixed;bottom:24px;right:24px;z-index:300;padding:12px 20px;border-radius:14px;background:#000;color:#fff;font-family:'Cambria',Georgia,serif;font-size:13px;box-shadow:0 4px 20px rgba(0,0,0,.2);transform:translateY(80px);opacity:0;transition:all .25s ease;}
 .toast.show{transform:translateY(0);opacity:1;}
-.loading{display:flex;align-items:center;justify-content:center;min-height:100vh;color:#888070;gap:10px;font-style:italic;font-family:'Cambria',Georgia,serif;}
-.spin{width:20px;height:20px;border:2px solid #E0D8C8;border-top-color:#7F77DD;border-radius:50%;animation:spin .7s linear infinite;}
+.loading{display:flex;align-items:center;justify-content:center;min-height:100vh;color:#888070;gap:10px;font-style:italic;}
+.spin{width:20px;height:20px;border:2px solid rgba(0,0,0,.1);border-top-color:#000;border-radius:50%;animation:spin .7s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 </style>
 </head>
 <body>
-
-<div id="loading" class="loading">
-  <div class="spin"></div>Загрузка...
-</div>
+<div id="loading" class="loading"><div class="spin"></div>Загрузка...</div>
 
 <div id="auth-screen" class="auth-screen" style="display:none;">
   <div class="auth-card">
@@ -170,40 +165,26 @@ body{font-family:'Cambria',Georgia,serif;background:#FFF9EF;color:#000;min-heigh
 
 <div id="app" class="layout" style="display:none;">
   <div class="sb">
-    <div class="sb-top">
-      <div class="sb-brand"><div class="sb-dot"></div><div class="sb-name">Load Board</div></div>
-      <div class="sb-tag">Матрица Эйзенхауэра</div>
-    </div>
-    <div class="sb-nav">
-      <div class="sb-sect">Разделы</div>
-      <button class="sb-btn act" onclick="goPage('matrix',this)"><i class="ti ti-layout-grid"></i>Матрица<span class="sb-cnt" id="cnt-all">0</span></button>
-      <button class="sb-btn" onclick="goPage('analytics',this)"><i class="ti ti-chart-bar"></i>Аналитика</button>
-      <button class="sb-btn" onclick="goPage('list',this)"><i class="ti ti-list"></i>Список</button>
-      <div class="sb-sep"></div>
-      <div class="sb-sect">Прочее</div>
-      <button class="sb-btn" onclick="goPage('team',this)"><i class="ti ti-users"></i>Команда<span class="sb-cnt" id="cnt-team">0</span></button>
-    </div>
-    <div class="sb-foot">
-      <div class="sb-user" onclick="doSignOut()">
-        <div class="sb-av" id="user-av">?</div>
-        <div><div class="sb-uname" id="user-name">...</div><div class="sb-urole">Нажми чтобы выйти</div></div>
-      </div>
-    </div>
+    <div class="sb-logo">LB</div>
+    <div class="sb-ico act" onclick="goPage('matrix',this)" title="Матрица"><i class="ti ti-layout-grid"></i></div>
+    <div class="sb-ico" onclick="goPage('analytics',this)" title="Аналитика"><i class="ti ti-chart-bar"></i></div>
+    <div class="sb-ico" onclick="goPage('list',this)" title="Список"><i class="ti ti-list"></i></div>
+    <div class="sb-div"></div>
+    <div class="sb-ico" onclick="goPage('team',this)" title="Команда"><i class="ti ti-users"></i></div>
+    <div class="sb-foot"><div class="sb-av" id="user-av" onclick="doSignOut()" title="Выйти">?</div></div>
   </div>
 
   <div class="main">
     <div class="topbar">
-      <div class="pg-title" id="pg-title">Матрица Эйзенхауэра</div>
-      <div class="tb-right">
-        <button class="btn-primary" onclick="openModal()">+ Новая задача</button>
+      <div class="tb-left">
+        <div class="pg-title" id="pg-title">Матрица Эйзенхауэра</div>
+        <div class="pg-badge" id="pg-badge">0 задач</div>
       </div>
+      <button class="btn-primary" onclick="openModal()">+ Новая задача</button>
     </div>
-
     <div class="fbar" id="fbar">
       <div class="fd">
-        <button class="fd-btn" onclick="toggleDd('dd1',this)">
-          ☰ <span id="sl-status">Все статусы</span> ▾
-        </button>
+        <button class="fd-btn" onclick="toggleDd('dd1',this)">☰ <span id="sl-status">Все статусы</span> ▾</button>
         <div class="dd" id="dd1">
           <div class="dd-item sel" onclick="pickStatus('all','Все статусы',this)">Все статусы</div>
           <div class="dd-sep"></div>
@@ -214,53 +195,32 @@ body{font-family:'Cambria',Georgia,serif;background:#FFF9EF;color:#000;min-heigh
       </div>
       <div class="f-sep"></div>
       <div class="fd">
-        <button class="fd-btn" onclick="toggleDd('dd2',this)">
-          👤 <span id="sl-assign">Все исполнители</span> ▾
-        </button>
-        <div class="dd" id="dd2" id="dd-assign"></div>
+        <button class="fd-btn" onclick="toggleDd('dd2',this)">👤 <span id="sl-assign">Все исполнители</span> ▾</button>
+        <div class="dd" id="dd2"></div>
       </div>
     </div>
-
     <div class="content">
-      <!-- МАТРИЦА -->
       <div class="page act" id="p-matrix">
-        <div class="ax-row">
-          <div class="ax">⚡ Срочно</div>
-          <div class="ax">🕐 Не срочно</div>
-        </div>
+        <div class="ax-row"><div class="ax">⚡ Срочно</div><div class="ax">🕐 Не срочно</div></div>
         <div class="mgrid">
-          <div class="q q1" id="q-q1" ondragover="event.preventDefault();this.classList.add('drag-over')" ondrop="drop(event,'q1')" ondragleave="this.classList.remove('drag-over')">
-            <div class="qh">
-              <div class="qh-left"><div class="qdot" style="background:#E24B4A;"></div><div><div class="qt">Сделать сейчас</div><div class="qs">Срочно + Важно</div></div></div>
-              <div class="qh-right"><div class="qcnt" id="cnt-q1">0</div><button class="qadd" onclick="openModal('q1')">+</button></div>
-            </div>
+          <div class="q q1" id="q-q1" ondragover="ev(event)" ondrop="drop(event,'q1')" ondragleave="this.classList.remove('drag-over')">
+            <div class="qh"><div class="ql"><div class="qdot" style="background:#E24B4A;"></div><div><div class="qt" style="color:#A32D2D;">Сделать сейчас</div><div style="font-size:10px;color:#A32D2D;opacity:.6;margin-top:1px;">Срочно + Важно</div></div></div><div class="qcnt" id="cnt-q1" style="color:#A32D2D;">0</div></div>
             <div class="cards" id="cards-q1"></div>
           </div>
-          <div class="q q2" id="q-q2" ondragover="event.preventDefault();this.classList.add('drag-over')" ondrop="drop(event,'q2')" ondragleave="this.classList.remove('drag-over')">
-            <div class="qh">
-              <div class="qh-left"><div class="qdot" style="background:#EF9F27;"></div><div><div class="qt">Запланировать</div><div class="qs">Не срочно + Важно</div></div></div>
-              <div class="qh-right"><div class="qcnt" id="cnt-q2">0</div><button class="qadd" onclick="openModal('q2')">+</button></div>
-            </div>
+          <div class="q q2" id="q-q2" ondragover="ev(event)" ondrop="drop(event,'q2')" ondragleave="this.classList.remove('drag-over')">
+            <div class="qh"><div class="ql"><div class="qdot" style="background:#EF9F27;"></div><div><div class="qt" style="color:#854F0B;">Запланировать</div><div style="font-size:10px;color:#854F0B;opacity:.6;margin-top:1px;">Не срочно + Важно</div></div></div><div class="qcnt" id="cnt-q2" style="color:#854F0B;">0</div></div>
             <div class="cards" id="cards-q2"></div>
           </div>
-          <div class="q q3" id="q-q3" ondragover="event.preventDefault();this.classList.add('drag-over')" ondrop="drop(event,'q3')" ondragleave="this.classList.remove('drag-over')">
-            <div class="qh">
-              <div class="qh-left"><div class="qdot" style="background:#378ADD;"></div><div><div class="qt">Делегировать</div><div class="qs">Срочно + Не важно</div></div></div>
-              <div class="qh-right"><div class="qcnt" id="cnt-q3">0</div><button class="qadd" onclick="openModal('q3')">+</button></div>
-            </div>
+          <div class="q q3" id="q-q3" ondragover="ev(event)" ondrop="drop(event,'q3')" ondragleave="this.classList.remove('drag-over')">
+            <div class="qh"><div class="ql"><div class="qdot" style="background:#378ADD;"></div><div><div class="qt" style="color:#0C447C;">Делегировать</div><div style="font-size:10px;color:#0C447C;opacity:.6;margin-top:1px;">Срочно + Не важно</div></div></div><div class="qcnt" id="cnt-q3" style="color:#0C447C;">0</div></div>
             <div class="cards" id="cards-q3"></div>
           </div>
-          <div class="q q4" id="q-q4" ondragover="event.preventDefault();this.classList.add('drag-over')" ondrop="drop(event,'q4')" ondragleave="this.classList.remove('drag-over')">
-            <div class="qh">
-              <div class="qh-left"><div class="qdot" style="background:#C8C0B0;"></div><div><div class="qt">Удалить</div><div class="qs">Не срочно + Не важно</div></div></div>
-              <div class="qh-right"><div class="qcnt" id="cnt-q4">0</div><button class="qadd" onclick="openModal('q4')">+</button></div>
-            </div>
+          <div class="q q4" id="q-q4" ondragover="ev(event)" ondrop="drop(event,'q4')" ondragleave="this.classList.remove('drag-over')">
+            <div class="qh"><div class="ql"><div class="qdot" style="background:#B4B2A9;"></div><div><div class="qt" style="color:#5F5E5A;">Удалить</div><div style="font-size:10px;color:#5F5E5A;opacity:.6;margin-top:1px;">Не срочно + Не важно</div></div></div><div class="qcnt" id="cnt-q4" style="color:#5F5E5A;">0</div></div>
             <div class="cards" id="cards-q4"></div>
           </div>
         </div>
       </div>
-
-      <!-- АНАЛИТИКА -->
       <div class="page" id="p-analytics">
         <div class="kpi-grid" id="kpi-grid"></div>
         <div class="charts-row">
@@ -268,21 +228,15 @@ body{font-family:'Cambria',Georgia,serif;background:#FFF9EF;color:#000;min-heigh
           <div class="cc"><div class="ct">По исполнителям</div><div id="chart-a"></div></div>
         </div>
       </div>
-
-      <!-- СПИСОК -->
       <div class="page" id="p-list">
         <div class="list-wrap">
           <table class="ltbl">
-            <thead><tr><th style="width:32%">Задача</th><th style="width:20%">Квадрант</th><th style="width:13%">Приоритет</th><th style="width:18%">Исполнитель</th><th style="width:11%">Дедлайн</th><th style="width:6%"></th></tr></thead>
+            <thead><tr><th style="width:34%">Задача</th><th style="width:22%">Квадрант</th><th style="width:18%">Исполнитель</th><th style="width:14%">Дедлайн</th><th style="width:6%"></th></tr></thead>
             <tbody id="list-body"></tbody>
           </table>
         </div>
       </div>
-
-      <!-- КОМАНДА -->
-      <div class="page" id="p-team">
-        <div class="team-grid" id="team-grid"></div>
-      </div>
+      <div class="page" id="p-team"><div class="team-grid" id="team-grid"></div></div>
     </div>
   </div>
 </div>
@@ -291,333 +245,329 @@ body{font-family:'Cambria',Georgia,serif;background:#FFF9EF;color:#000;min-heigh
 <div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
     <div class="modal-head"><span id="modal-title">Новая задача</span><button class="modal-x" onclick="closeModal()">✕</button></div>
-    <div class="fg"><label class="flbl">Название *</label><input class="finput" id="f-title" placeholder="Что нужно сделать?"></div>
-    <div class="fg"><label class="flbl">Описание</label><textarea class="ftxt" id="f-desc" placeholder="Подробности..."></textarea></div>
+    <div class="fg"><label class="flbl">Название *</label><input class="fi" id="f-title" placeholder="Что нужно сделать?"></div>
+    <div class="fg"><label class="flbl">Описание</label><textarea class="fi ftxt" id="f-desc" placeholder="Подробности задачи..."></textarea></div>
     <div class="fg">
-      <label class="flbl">Квадрант</label>
-      <div class="q-sel">
-        <button class="qopt sel" data-q="q1" onclick="selQ('q1')"><div class="qopt-t" style="color:#E24B4A">🔴 Сделать сейчас</div><div class="qopt-s">Срочно + Важно</div></button>
-        <button class="qopt" data-q="q2" onclick="selQ('q2')"><div class="qopt-t" style="color:#EF9F27">🟡 Запланировать</div><div class="qopt-s">Не срочно + Важно</div></button>
-        <button class="qopt" data-q="q3" onclick="selQ('q3')"><div class="qopt-t" style="color:#378ADD">🔵 Делегировать</div><div class="qopt-s">Срочно + Не важно</div></button>
-        <button class="qopt" data-q="q4" onclick="selQ('q4')"><div class="qopt-t" style="color:#888">⚫ Удалить</div><div class="qopt-s">Не срочно + Не важно</div></button>
+      <label class="flbl">Дедлайн — определяет срочность автоматически</label>
+      <div class="collapse-row" id="dt-toggle" onclick="togCollapse('dt')">
+        <div class="left"><i class="ti ti-calendar" style="font-size:15px;color:#7F77DD;"></i><span id="dt-label">Выбрать дату</span></div>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="collapse-body" id="dt-body">
+        <div class="collapse-inner">
+          <div class="dp-head">
+            <button class="dp-nav" onclick="dpNav(-1)">‹</button>
+            <div class="dp-title" id="dp-title"></div>
+            <button class="dp-nav" onclick="dpNav(1)">›</button>
+          </div>
+          <div class="dp-grid-h" id="dp-head-row"></div>
+          <div class="dp-grid" id="dp-days-grid"></div>
+          <div class="dp-hint" id="dp-hint">Выбери дату — сайт сам определит квадрант</div>
+          <div class="dp-manual">
+            <span class="dp-manual-label">Вручную:</span>
+            <input class="dp-manual-input" type="date" id="dp-manual-inp" onchange="manualDate(this.value)">
+          </div>
+        </div>
       </div>
     </div>
-    <div class="frow">
-      <div class="fg"><label class="flbl">Приоритет</label><select class="fsel" id="f-priority"><option value="high">🔴 Высокий</option><option value="medium" selected>🟡 Средний</option><option value="low">⚫ Низкий</option></select></div>
-      <div class="fg"><label class="flbl">Дедлайн</label><input class="finput" type="date" id="f-deadline"></div>
+    <div class="fg">
+      <label class="flbl">Исполнитель</label>
+      <div class="collapse-row" id="as-toggle" onclick="togCollapse('as')">
+        <div class="left"><i class="ti ti-user" style="font-size:15px;color:#7F77DD;"></i><span id="as-label">Выбрать исполнителя</span></div>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="collapse-body" id="as-body">
+        <input class="assign-search-inp" id="as-search" placeholder="Поиск по имени..." oninput="renderAssignList(this.value)">
+        <div class="assign-list" id="as-list"></div>
+      </div>
     </div>
-    <div class="fg"><label class="flbl">Исполнитель</label><input class="finput" id="f-assignee" placeholder="Имя или email"></div>
-    <div class="modal-foot"><button class="btn-cancel" onclick="closeModal()">Отмена</button><button class="btn-save" onclick="saveTask()">Сохранить</button></div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+      <button class="btn-save" onclick="saveTask()">Сохранить</button>
+    </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getFirestore,collection,addDoc,onSnapshot,updateDoc,deleteDoc,doc,serverTimestamp,query,orderBy,setDoc}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-const app = initializeApp({
-  apiKey: "AIzaSyA0UGLiHelNnDXQy--QSHAamvc30iMOpuY",
-  authDomain: "load-board-c5b7f.firebaseapp.com",
-  projectId: "load-board-c5b7f",
-  storageBucket: "load-board-c5b7f.firebasestorage.app",
-  messagingSenderId: "174355818689",
-  appId: "1:174355818689:web:c218c6b44031374e550c40"
-});
-const db = getFirestore(app);
-const auth = getAuth(app);
+const app=initializeApp({apiKey:"AIzaSyA0UGLiHelNnDXQy--QSHAamvc30iMOpuY",authDomain:"load-board-c5b7f.firebaseapp.com",projectId:"load-board-c5b7f",storageBucket:"load-board-c5b7f.firebasestorage.app",messagingSenderId:"174355818689",appId:"1:174355818689:web:c218c6b44031374e550c40"});
+const db=getFirestore(app),auth=getAuth(app);
 
-let tasks = {};
-let users = {};
-let editId = null;
-let selQ_val = 'q1';
-let dragId = null;
-let filterStatus = 'all';
-let filterAssign = 'all';
+let tasks={},users={},editId=null,selDate=null,selAssignee='',dragId=null,filterStatus='all',filterAssign='all';
+let dpY,dpM;
+const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const DAYS_H=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 
-// AUTH
-window.signInGoogle = async () => {
-  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-  catch(e) { toast('❌ ' + e.message); }
-};
-window.doSignOut = async () => {
-  if (confirm('Выйти?')) await signOut(auth);
-};
+window.signInGoogle=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){toast('❌ '+e.message);}};
+window.doSignOut=async()=>{if(confirm('Выйти?'))await signOut(auth);};
 
-onAuthStateChanged(auth, async user => {
-  document.getElementById('loading').style.display = 'none';
-  if (user) {
-    document.getElementById('auth-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'flex';
-    const initials = (user.displayName||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
-    document.getElementById('user-av').textContent = initials;
-    document.getElementById('user-name').textContent = user.displayName || user.email;
-    // Сохраняем пользователя
-    await updateDoc(doc(db,'users',user.uid), {name: user.displayName, email: user.email, photo: user.photoURL, uid: user.uid}).catch(async () => {
-      await addDoc(collection(db,'users'), {name: user.displayName, email: user.email, uid: user.uid}).catch(()=>{});
-    });
-    loadTasks();
-    loadUsers();
-  } else {
-    document.getElementById('auth-screen').style.display = 'flex';
-    document.getElementById('app').style.display = 'none';
+onAuthStateChanged(auth,async user=>{
+  document.getElementById('loading').style.display='none';
+  if(user){
+    document.getElementById('auth-screen').style.display='none';
+    document.getElementById('app').style.display='flex';
+    const i=(user.displayName||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('user-av').textContent=i;
+    await setDoc(doc(db,'users',user.uid),{name:user.displayName,email:user.email,uid:user.uid},{merge:true});
+    loadTasks();loadUsers();
+  }else{
+    document.getElementById('auth-screen').style.display='flex';
+    document.getElementById('app').style.display='none';
   }
 });
 
-function loadTasks() {
-  onSnapshot(query(collection(db,'tasks'), orderBy('createdAt','desc')), snap => {
-    tasks = {};
-    snap.forEach(d => tasks[d.id] = {id:d.id,...d.data()});
-    renderAll();
-  });
+function loadTasks(){onSnapshot(query(collection(db,'tasks'),orderBy('createdAt','desc')),snap=>{tasks={};snap.forEach(d=>tasks[d.id]={id:d.id,...d.data()});renderAll();});}
+function loadUsers(){onSnapshot(collection(db,'users'),snap=>{users={};snap.forEach(d=>{const u=d.data();if(u.uid)users[u.uid]=u;});renderTeam();renderAssignFilter();renderAssignList('');});}
+
+function getQ(deadline){
+  if(!deadline)return'q2';
+  const t=new Date();t.setHours(0,0,0,0);
+  const d=new Date(deadline);d.setHours(0,0,0,0);
+  return Math.round((d-t)/86400000)<=3?'q1':'q2';
 }
 
-function loadUsers() {
-  onSnapshot(collection(db,'users'), snap => {
-    users = {};
-    snap.forEach(d => { const u=d.data(); if(u.uid) users[u.uid]=u; });
-    document.getElementById('cnt-team').textContent = Object.keys(users).length;
-    renderTeam();
-    renderAssignFilter();
-  });
+function getStatus(t){
+  if(t.done)return'done';
+  if(t.deadline){const d=new Date(t.deadline);d.setHours(23,59,59);if(d<new Date())return'overdue';}
+  return'active';
 }
 
-function renderAll() {
-  const all = Object.values(tasks);
-  document.getElementById('cnt-all').textContent = all.length;
-  ['q1','q2','q3','q4'].forEach(q => {
-    let qtasks = all.filter(t => t.quadrant === q);
-    if (filterStatus !== 'all') qtasks = qtasks.filter(t => getStatus(t) === filterStatus);
-    if (filterAssign !== 'all') qtasks = qtasks.filter(t => (t.assignee||'') === filterAssign);
-    document.getElementById('cnt-'+q).textContent = qtasks.length;
-    const el = document.getElementById('cards-'+q);
-    if (!qtasks.length) {
-      el.innerHTML = '<div class="empty"><i class="ti ti-inbox"></i><span>Нет задач</span></div>';
-    } else {
-      el.innerHTML = qtasks.map(renderCard).join('');
-    }
+const qLabel={q1:'🔴 Сделать сейчас',q2:'🟡 Запланировать',q3:'🔵 Делегировать',q4:'⚫ Удалить'};
+
+function renderAll(){
+  const all=Object.values(tasks);
+  document.getElementById('pg-badge').textContent=all.length+' задач';
+  ['q1','q2','q3','q4'].forEach(q=>{
+    let qt=all.filter(t=>t.quadrant===q);
+    if(filterStatus!=='all')qt=qt.filter(t=>getStatus(t)===filterStatus);
+    if(filterAssign!=='all')qt=qt.filter(t=>(t.assignee||'')===filterAssign);
+    document.getElementById('cnt-'+q).textContent=qt.length;
+    const el=document.getElementById('cards-'+q);
+    el.innerHTML=qt.length?qt.map(renderCard).join(''):`<div class="empty"><i class="ti ti-inbox"></i><span>Нет задач</span></div>`;
   });
-  renderList();
-  renderAnalytics();
+  renderList();renderAnalytics();
 }
 
-function getStatus(t) {
-  if (t.done) return 'done';
-  if (t.deadline) {
-    const d = new Date(t.deadline); d.setHours(23,59,59);
-    if (d < new Date()) return 'overdue';
+function renderCard(t){
+  const today=new Date();today.setHours(0,0,0,0);
+  let dlHtml='';
+  if(t.deadline){
+    const d=new Date(t.deadline);d.setHours(0,0,0,0);
+    const diff=Math.round((d-today)/86400000);
+    const c=diff<0?'color:#A32D2D':diff<=1?'color:#854F0B':'color:#888070';
+    const l=diff<0?`просрочено ${Math.abs(diff)}д`:diff===0?'сегодня':diff===1?'завтра':`${diff}д`;
+    dlHtml=`<span class="dl" style="${c}">📅 ${l}</span>`;
   }
-  return 'active';
-}
-
-function renderCard(t) {
-  const now = new Date(); now.setHours(0,0,0,0);
-  let dlHtml = '';
-  if (t.deadline) {
-    const d = new Date(t.deadline);
-    const diff = Math.round((d-now)/86400000);
-    const cls = diff<0?'r':diff<=1?'a':'';
-    const lbl = diff<0?`просрочено ${Math.abs(diff)}д`:diff===0?'сегодня':diff===1?'завтра':`${diff}д`;
-    dlHtml = `<span class="dl ${cls}">📅 ${lbl}</span>`;
-  }
-  const aHtml = t.assignee ? `<div class="c-av">${t.assignee[0].toUpperCase()}</div>` : '';
-  const pMap = {high:'p-high',medium:'p-medium',low:'p-low'};
-  const pLbl = {high:'Высокий',medium:'Средний',low:'Низкий'};
-  return `<div class="card" draggable="true"
-    ondragstart="dragStart(event,'${t.id}')"
-    ondragend="dragEnd(event)"
-    onclick="editTask('${t.id}')">
+  const aHtml=t.assignee?`<div class="c-av">${t.assignee[0].toUpperCase()}</div>`:'';
+  return`<div class="card" draggable="true" ondragstart="dragStart(event,'${t.id}')" ondragend="dragEnd(event)" onclick="editTask('${t.id}')">
     <div class="card-title">${esc(t.title)}</div>
-    <div class="card-meta">
-      <span class="badge ${pMap[t.priority||'medium']}">${pLbl[t.priority||'medium']}</span>
-      ${dlHtml}${aHtml}
-    </div>
+    <div class="card-meta">${dlHtml}${aHtml}</div>
   </div>`;
 }
 
-function renderList() {
-  const all = Object.values(tasks);
-  const qLabel = {q1:'🔴 Сделать сейчас',q2:'🟡 Запланировать',q3:'🔵 Делегировать',q4:'⚫ Удалить'};
-  document.getElementById('list-body').innerHTML = all.map(t => `
-    <tr onclick="editTask('${t.id}')" style="cursor:pointer">
-      <td>${esc(t.title)}</td>
-      <td style="font-size:11px">${qLabel[t.quadrant]||''}</td>
-      <td><span class="badge p-${t.priority||'medium'}">${{high:'Высокий',medium:'Средний',low:'Низкий'}[t.priority||'medium']}</span></td>
-      <td>${t.assignee||'—'}</td>
-      <td style="font-size:11px">${t.deadline||'—'}</td>
-      <td><button onclick="event.stopPropagation();delTask('${t.id}')" style="border:none;background:transparent;cursor:pointer;color:#A32D2D;font-size:12px;">✕</button></td>
-    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:#B0A898;padding:24px;font-style:italic;">Задач пока нет</td></tr>';
+function renderList(){
+  const all=Object.values(tasks);
+  document.getElementById('list-body').innerHTML=all.map(t=>`<tr onclick="editTask('${t.id}')"><td>${esc(t.title)}</td><td style="font-size:11px">${qLabel[t.quadrant]||''}</td><td>${t.assignee||'—'}</td><td style="font-size:11px">${t.deadline||'—'}</td><td><button onclick="event.stopPropagation();delTask('${t.id}')" style="border:none;background:transparent;cursor:pointer;color:#E24B4A;font-size:13px;">✕</button></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:#B0A898;padding:28px;font-style:italic;">Задач пока нет</td></tr>';
 }
 
-function renderAnalytics() {
-  const all = Object.values(tasks);
-  const done = all.filter(t=>t.done).length;
-  const overdue = all.filter(t=>getStatus(t)==='overdue').length;
-  const active = all.filter(t=>getStatus(t)==='active').length;
-  document.getElementById('kpi-grid').innerHTML = `
-    <div class="kpi"><div class="kpi-l">Всего задач</div><div class="kpi-v">${all.length}</div></div>
-    <div class="kpi"><div class="kpi-l">Выполнено</div><div class="kpi-v" style="color:#27500A">${done}</div></div>
-    <div class="kpi"><div class="kpi-l">Просрочено</div><div class="kpi-v" style="color:#A32D2D">${overdue}</div></div>
-    <div class="kpi"><div class="kpi-l">В работе</div><div class="kpi-v" style="color:#3C3489">${active}</div></div>`;
-  const qLabels = {q1:'Сделать сейчас',q2:'Запланировать',q3:'Делегировать',q4:'Удалить'};
-  const qColors = {q1:'#E24B4A',q2:'#EF9F27',q3:'#378ADD',q4:'#C8C0B0'};
-  document.getElementById('chart-q').innerHTML = Object.entries(qLabels).map(([q,lbl])=>{
-    const cnt = all.filter(t=>t.quadrant===q).length;
-    const pct = all.length ? Math.round(cnt/all.length*100) : 0;
-    return `<div class="brow"><div class="blbl">${lbl}</div><div class="btrack"><div class="bfill" style="width:${pct}%;background:${qColors[q]}"></div></div><div class="bval">${cnt}</div></div>`;
-  }).join('');
-  const assignees = {};
-  all.forEach(t => { if(t.assignee) assignees[t.assignee] = (assignees[t.assignee]||0)+1; });
-  document.getElementById('chart-a').innerHTML = Object.entries(assignees).sort((a,b)=>b[1]-a[1]).map(([name,cnt])=>{
-    const pct = all.length ? Math.round(cnt/all.length*100) : 0;
-    return `<div class="brow"><div class="blbl">${name}</div><div class="btrack"><div class="bfill" style="width:${pct}%;background:#7F77DD"></div></div><div class="bval">${cnt}</div></div>`;
-  }).join('') || '<div style="color:#B0A898;font-style:italic;font-size:12px">Нет данных</div>';
+function renderAnalytics(){
+  const all=Object.values(tasks);
+  const done=all.filter(t=>t.done).length,over=all.filter(t=>getStatus(t)==='overdue').length,act=all.filter(t=>getStatus(t)==='active').length;
+  document.getElementById('kpi-grid').innerHTML=`<div class="kpi"><div class="kpi-l">Всего задач</div><div class="kpi-v">${all.length}</div></div><div class="kpi"><div class="kpi-l">Выполнено</div><div class="kpi-v" style="color:#3B6D11">${done}</div></div><div class="kpi"><div class="kpi-l">Просрочено</div><div class="kpi-v" style="color:#A32D2D">${over}</div></div><div class="kpi"><div class="kpi-l">В работе</div><div class="kpi-v" style="color:#2D2B55">${act}</div></div>`;
+  const qC={q1:'#E24B4A',q2:'#EF9F27',q3:'#378ADD',q4:'#B4B2A9'},qN={q1:'Сделать сейчас',q2:'Запланировать',q3:'Делегировать',q4:'Удалить'};
+  document.getElementById('chart-q').innerHTML=Object.entries(qN).map(([q,n])=>{const c=all.filter(t=>t.quadrant===q).length;const p=all.length?Math.round(c/all.length*100):0;return`<div class="brow"><div class="blbl">${n}</div><div class="btrack"><div class="bfill" style="width:${p}%;background:${qC[q]}"></div></div><div class="bval">${c}</div></div>`;}).join('');
+  const agg={};all.forEach(t=>{if(t.assignee)agg[t.assignee]=(agg[t.assignee]||0)+1;});
+  document.getElementById('chart-a').innerHTML=Object.entries(agg).sort((a,b)=>b[1]-a[1]).map(([n,c])=>{const p=all.length?Math.round(c/all.length*100):0;return`<div class="brow"><div class="blbl">${n}</div><div class="btrack"><div class="bfill" style="width:${p}%;background:#2D2B55"></div></div><div class="bval">${c}</div></div>`;}).join('')||'<div style="color:#B0A898;font-style:italic;font-size:12px;padding:8px 0">Нет данных</div>';
 }
 
-function renderTeam() {
-  const all = Object.values(tasks);
-  document.getElementById('team-grid').innerHTML = Object.values(users).map(u => {
-    const uTasks = all.filter(t => t.assignee === u.name).length;
-    const uDone  = all.filter(t => t.assignee === u.name && t.done).length;
-    const initials = (u.name||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
-    return `<div class="team-card">
-      <div class="team-av">${initials}</div>
-      <div><div class="team-name">${u.name||u.email}</div><div class="team-role">${u.email||''}</div></div>
-      <div class="team-stats">
-        <div class="team-stat"><b>${uTasks}</b> задач</div>
-        <div class="team-stat"><b>${uDone}</b> выполн.</div>
-      </div>
-    </div>`;
+function renderTeam(){
+  const all=Object.values(tasks);
+  document.getElementById('team-grid').innerHTML=Object.values(users).map(u=>{
+    const ut=all.filter(t=>t.assignee===u.name).length,ud=all.filter(t=>t.assignee===u.name&&t.done).length;
+    const init=(u.name||'?').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    return`<div class="team-card"><div class="team-av2">${init}</div><div><div class="team-name">${u.name||u.email}</div><div class="team-role">${u.email||''}</div></div><div class="team-stats"><div class="team-stat"><b>${ut}</b> задач</div><div class="team-stat"><b>${ud}</b> выполн.</div></div></div>`;
   }).join('');
 }
 
-function renderAssignFilter() {
-  const dd = document.getElementById('dd2');
-  const uList = Object.values(users);
-  dd.innerHTML = `<div class="dd-item sel" onclick="pickAssign('all','Все исполнители',this)">👥 Все исполнители</div>
-    <div class="dd-sep"></div>` +
-    uList.map(u => `<div class="dd-item" onclick="pickAssign('${u.name||u.email}','${u.name||u.email}',this)">
-      <div class="dd-av">${(u.name||'?')[0].toUpperCase()}</div>${u.name||u.email}
-    </div>`).join('');
+function renderAssignFilter(){
+  const dd=document.getElementById('dd2');
+  dd.innerHTML=`<div class="dd-item sel" onclick="pickAssign('all','Все исполнители',this)">👥 Все исполнители</div><div class="dd-sep"></div>`+Object.values(users).map(u=>`<div class="dd-item" onclick="pickAssign('${u.name||u.email}','${u.name||u.email}',this)"><div class="dd-av">${(u.name||'?')[0].toUpperCase()}</div>${u.name||u.email}</div>`).join('');
 }
 
-// NAVIGATION
-window.goPage = (name, btn) => {
-  document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('act'));
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('act'));
-  btn.classList.add('act');
-  document.getElementById('p-'+name).classList.add('act');
-  const titles = {matrix:'Матрица Эйзенхауэра',analytics:'Аналитика',list:'Список задач',team:'Команда'};
-  document.getElementById('pg-title').textContent = titles[name];
-  document.getElementById('fbar').style.display = name==='team' ? 'none' : 'flex';
+function renderAssignList(filter){
+  const list=Object.values(users).filter(u=>!filter||(u.name||'').toLowerCase().includes(filter.toLowerCase()));
+  document.getElementById('as-list').innerHTML=list.map(u=>`<div class="assign-item" onclick="pickAssignee('${esc(u.name||u.email)}')"><div class="assign-av">${(u.name||'?')[0].toUpperCase()}</div>${u.name||u.email}</div>`).join('')||`<div class="assign-empty">Нет результатов</div>`;
+}
+
+window.renderAssignList=renderAssignList;
+
+window.pickAssignee=(name)=>{
+  selAssignee=name;
+  document.getElementById('as-label').textContent=name;
+  document.getElementById('as-body').classList.remove('open');
+  document.getElementById('as-toggle').classList.remove('open');
 };
 
-// FILTERS
-window.toggleDd = (id, btn) => {
-  const dd = document.getElementById(id);
-  const open = dd.classList.contains('open');
-  document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'));
-  document.querySelectorAll('.fd-btn').forEach(b=>b.classList.remove('on'));
-  if (!open) { dd.classList.add('open'); btn.classList.add('on'); }
+// DATE PICKER
+function initDp(){
+  const n=new Date();dpY=n.getFullYear();dpM=n.getMonth();
+  document.getElementById('dp-manual-inp').min=`${dpY}-${String(dpM+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+  renderDp();
+}
+
+function renderDp(){
+  document.getElementById('dp-title').textContent=MONTHS[dpM]+' '+dpY;
+  document.getElementById('dp-head-row').innerHTML=DAYS_H.map(d=>`<div class="dp-dh">${d}</div>`).join('');
+  const today=new Date();today.setHours(0,0,0,0);
+  const first=new Date(dpY,dpM,1),last=new Date(dpY,dpM+1,0);
+  let startDow=(first.getDay()+6)%7,html='';
+  for(let i=0;i<startDow;i++)html+=`<div class="dp-d empty"></div>`;
+  for(let d=1;d<=last.getDate();d++){
+    const dt=new Date(dpY,dpM,d);dt.setHours(0,0,0,0);
+    const ds=`${dpY}-${String(dpM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isPast=dt<today,isToday=dt.getTime()===today.getTime(),isSel=selDate===ds;
+    let cls='dp-d';
+    if(isPast)cls+=' past';else if(isSel)cls+=' sel';else if(isToday)cls+=' today';
+    html+=`<div class="${cls}"${!isPast?` onclick="pickDate('${ds}')"`:''}>${d}</div>`;
+  }
+  document.getElementById('dp-days-grid').innerHTML=html;
+  updateDpHint();
+}
+
+function updateDpHint(){
+  if(!selDate){document.getElementById('dp-hint').textContent='Выбери дату — сайт сам определит квадрант';return;}
+  const today=new Date();today.setHours(0,0,0,0);
+  const d=new Date(selDate);d.setHours(0,0,0,0);
+  const diff=Math.round((d-today)/86400000);
+  const q=getQ(selDate);
+  const qN={q1:'Сделать сейчас 🔴',q2:'Запланировать 🟡'};
+  document.getElementById('dp-hint').textContent=`${diff<=0?'Сегодня':diff===1?'Завтра':diff+'д вперёд'} → ${qN[q]}`;
+}
+
+window.pickDate=(ds)=>{
+  selDate=ds;
+  const d=new Date(ds);
+  document.getElementById('dt-label').textContent=d.toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('dp-manual-inp').value=ds;
+  renderDp();
+  setTimeout(()=>{
+    document.getElementById('dt-body').classList.remove('open');
+    document.getElementById('dt-toggle').classList.remove('open');
+  },400);
 };
-window.pickStatus = (val, label, item) => {
-  filterStatus = val;
-  document.querySelectorAll('#dd1 .dd-item').forEach(i=>i.classList.remove('sel'));
-  item.classList.add('sel');
-  document.getElementById('sl-status').textContent = label;
-  document.getElementById('dd1').classList.remove('open');
-  document.querySelector('[onclick*="dd1"]').classList.remove('on');
-  renderAll();
+
+window.manualDate=(val)=>{
+  if(!val)return;
+  const today=new Date();today.setHours(0,0,0,0);
+  const d=new Date(val);d.setHours(0,0,0,0);
+  if(d<today){toast('⚠️ Нельзя выбрать прошедшую дату');document.getElementById('dp-manual-inp').value='';return;}
+  const[y,m,day]=val.split('-');dpY=parseInt(y);dpM=parseInt(m)-1;
+  window.pickDate(val);
 };
-window.pickAssign = (val, label, item) => {
-  filterAssign = val;
-  document.querySelectorAll('#dd2 .dd-item').forEach(i=>i.classList.remove('sel'));
-  item.classList.add('sel');
-  document.getElementById('sl-assign').textContent = label;
-  document.getElementById('dd2').classList.remove('open');
-  document.querySelectorAll('.fd-btn')[1].classList.remove('on');
-  renderAll();
+
+window.dpNav=(dir)=>{dpM+=dir;if(dpM<0){dpM=11;dpY--;}if(dpM>11){dpM=0;dpY++;}renderDp();};
+
+// COLLAPSE
+window.togCollapse=(id)=>{
+  const others=['dt','as'].filter(x=>x!==id);
+  others.forEach(x=>{document.getElementById(x+'-body').classList.remove('open');document.getElementById(x+'-toggle').classList.remove('open');});
+  document.getElementById(id+'-body').classList.toggle('open');
+  document.getElementById(id+'-toggle').classList.toggle('open');
 };
-document.addEventListener('click', e => {
-  if (!e.target.closest('.fd')) document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'));
-});
 
 // MODAL
-window.openModal = (q='q1') => {
-  editId = null; selQ_val = q;
-  document.getElementById('modal-title').textContent = 'Новая задача';
-  document.getElementById('f-title').value = '';
-  document.getElementById('f-desc').value = '';
-  document.getElementById('f-priority').value = 'medium';
-  document.getElementById('f-deadline').value = '';
-  document.getElementById('f-assignee').value = '';
-  window.selQ(q);
+window.openModal=()=>{
+  editId=null;selDate=null;selAssignee='';
+  document.getElementById('modal-title').textContent='Новая задача';
+  document.getElementById('f-title').value='';
+  document.getElementById('f-desc').value='';
+  document.getElementById('dt-label').textContent='Выбрать дату';
+  document.getElementById('as-label').textContent='Выбрать исполнителя';
+  document.getElementById('dt-body').classList.remove('open');
+  document.getElementById('dt-toggle').classList.remove('open');
+  document.getElementById('as-body').classList.remove('open');
+  document.getElementById('as-toggle').classList.remove('open');
+  document.getElementById('as-search').value='';
+  renderAssignList('');
+  initDp();
   document.getElementById('modal').classList.add('open');
   document.getElementById('f-title').focus();
 };
-window.closeModal = () => { document.getElementById('modal').classList.remove('open'); editId = null; };
-window.selQ = (q) => {
-  selQ_val = q;
-  document.querySelectorAll('.qopt').forEach(o=>o.classList.toggle('sel', o.dataset.q===q));
-};
-window.saveTask = async () => {
-  const title = document.getElementById('f-title').value.trim();
-  if (!title) { toast('⚠️ Введи название'); return; }
-  const data = {
-    title, quadrant: selQ_val,
-    desc:     document.getElementById('f-desc').value.trim(),
-    priority: document.getElementById('f-priority').value,
-    deadline: document.getElementById('f-deadline').value,
-    assignee: document.getElementById('f-assignee').value.trim(),
-    updatedAt: serverTimestamp()
-  };
-  try {
-    if (editId) { await updateDoc(doc(db,'tasks',editId), data); toast('✅ Обновлено'); }
-    else { data.createdAt = serverTimestamp(); await addDoc(collection(db,'tasks'), data); toast('✅ Задача добавлена'); }
+
+window.closeModal=()=>{document.getElementById('modal').classList.remove('open');editId=null;};
+
+window.saveTask=async()=>{
+  const title=document.getElementById('f-title').value.trim();
+  if(!title){toast('⚠️ Введи название');return;}
+  const quadrant=getQ(selDate);
+  const data={title,desc:document.getElementById('f-desc').value.trim(),deadline:selDate||'',assignee:selAssignee,quadrant,done:false,updatedAt:serverTimestamp()};
+  try{
+    if(editId){await updateDoc(doc(db,'tasks',editId),data);toast('✅ Обновлено');}
+    else{data.createdAt=serverTimestamp();await addDoc(collection(db,'tasks'),data);const qN={q1:'Сделать сейчас',q2:'Запланировать',q3:'Делегировать',q4:'Удалить'};toast('✅ Добавлено в «'+qN[quadrant]+'»');}
     closeModal();
-  } catch(e) { toast('❌ '+e.message); }
+  }catch(e){toast('❌ '+e.message);}
 };
-window.editTask = (id) => {
-  const t = tasks[id]; if(!t) return;
-  editId = id;
-  document.getElementById('modal-title').textContent = 'Редактировать';
-  document.getElementById('f-title').value    = t.title||'';
-  document.getElementById('f-desc').value     = t.desc||'';
-  document.getElementById('f-priority').value = t.priority||'medium';
-  document.getElementById('f-deadline').value = t.deadline||'';
-  document.getElementById('f-assignee').value = t.assignee||'';
-  window.selQ(t.quadrant||'q1');
+
+window.editTask=(id)=>{
+  const t=tasks[id];if(!t)return;
+  editId=id;selDate=t.deadline||null;selAssignee=t.assignee||'';
+  document.getElementById('modal-title').textContent='Редактировать задачу';
+  document.getElementById('f-title').value=t.title||'';
+  document.getElementById('f-desc').value=t.desc||'';
+  document.getElementById('dt-label').textContent=selDate?new Date(selDate).toLocaleDateString('ru',{day:'numeric',month:'long',year:'numeric'}):'Выбрать дату';
+  document.getElementById('as-label').textContent=selAssignee||'Выбрать исполнителя';
+  document.getElementById('dt-body').classList.remove('open');
+  document.getElementById('dt-toggle').classList.remove('open');
+  document.getElementById('as-body').classList.remove('open');
+  document.getElementById('as-toggle').classList.remove('open');
+  document.getElementById('as-search').value='';
+  renderAssignList('');
+  if(selDate){const d=new Date(selDate);dpY=d.getFullYear();dpM=d.getMonth();}else{const n=new Date();dpY=n.getFullYear();dpM=n.getMonth();}
+  renderDp();
   document.getElementById('modal').classList.add('open');
 };
-window.delTask = async (id) => {
-  if (!confirm('Удалить?')) return;
-  await deleteDoc(doc(db,'tasks',id));
-  toast('🗑️ Удалено');
+
+window.delTask=async(id)=>{if(confirm('Удалить задачу?'))await deleteDoc(doc(db,'tasks',id));toast('🗑️ Удалено');};
+
+// NAVIGATION
+const pgTitles={matrix:'Матрица Эйзенхауэра',analytics:'Аналитика',list:'Список задач',team:'Команда'};
+window.goPage=(name,btn)=>{
+  document.querySelectorAll('.sb-ico').forEach(b=>b.classList.remove('act'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('act'));
+  btn.classList.add('act');
+  document.getElementById('p-'+name).classList.add('act');
+  document.getElementById('pg-title').textContent=pgTitles[name];
+  document.getElementById('fbar').style.display=name==='team'?'none':'flex';
 };
 
-// DRAG & DROP
-window.dragStart = (e, id) => { dragId=id; setTimeout(()=>e.target.classList.add('dragging'),0); };
-window.dragEnd   = (e) => { e.target.classList.remove('dragging'); document.querySelectorAll('.q').forEach(q=>q.classList.remove('drag-over')); };
-window.drop = async (e, q) => {
-  e.preventDefault();
-  document.querySelectorAll('.q').forEach(el=>el.classList.remove('drag-over'));
-  if (dragId && tasks[dragId]?.quadrant !== q) {
-    await updateDoc(doc(db,'tasks',dragId), {quadrant:q, updatedAt:serverTimestamp()});
-    toast('✅ Перемещено');
-  }
-  dragId = null;
+// FILTERS
+window.toggleDd=(id,btn)=>{
+  const dd=document.getElementById(id),open=dd.classList.contains('open');
+  document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'));
+  document.querySelectorAll('.fd-btn').forEach(b=>b.classList.remove('on'));
+  if(!open){dd.classList.add('open');btn.classList.add('on');}
 };
+window.pickStatus=(val,lbl,item)=>{filterStatus=val;document.querySelectorAll('#dd1 .dd-item').forEach(i=>i.classList.remove('sel'));item.classList.add('sel');document.getElementById('sl-status').textContent=lbl;document.getElementById('dd1').classList.remove('open');renderAll();};
+window.pickAssign=(val,lbl,item)=>{filterAssign=val;document.querySelectorAll('#dd2 .dd-item').forEach(i=>i.classList.remove('sel'));item.classList.add('sel');document.getElementById('sl-assign').textContent=lbl;document.getElementById('dd2').classList.remove('open');renderAll();};
 
-// UTILS
-function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 2500);
-}
-document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+// DRAG DROP
+window.ev=(e)=>{e.preventDefault();e.currentTarget.classList.add('drag-over');};
+window.dragStart=(e,id)=>{dragId=id;setTimeout(()=>e.target.classList.add('dragging'),0);};
+window.dragEnd=(e)=>{e.target.classList.remove('dragging');document.querySelectorAll('.q').forEach(q=>q.classList.remove('drag-over'));};
+window.drop=async(e,q)=>{e.preventDefault();document.querySelectorAll('.q').forEach(el=>el.classList.remove('drag-over'));if(dragId&&tasks[dragId]?.quadrant!==q){await updateDoc(doc(db,'tasks',dragId),{quadrant:q,updatedAt:serverTimestamp()});toast('✅ Перемещено');}dragId=null;};
+
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.fd'))document.querySelectorAll('.dd').forEach(d=>d.classList.remove('open'));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 </script>
 </body>
 </html>
