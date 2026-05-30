@@ -29,11 +29,11 @@ body{font-family:'Cambria',Georgia,serif;background:linear-gradient(135deg,#FFF9
 .pg-badge{font-size:10px;background:linear-gradient(135deg,#2D2B55,#1A1A2E);color:#C4BFEE;padding:3px 10px;border-radius:20px;font-weight:600;}
 .btn-primary{padding:8px 18px;border-radius:20px;border:1.5px solid #000;background:transparent;color:#000;font-size:12px;font-family:'Cambria',Georgia,serif;font-weight:700;cursor:pointer;transition:all .15s;}
 .btn-primary:hover{background:#000;color:#fff;}
-.fbar{display:flex;align-items:center;gap:8px;padding:9px 22px;background:rgba(255,255,255,.4);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.4);}
+.fbar{display:flex;align-items:center;gap:8px;padding:9px 22px;background:rgba(255,255,255,.4);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.4);position:relative;z-index:30;}
 .fd{position:relative;}
 .fd-btn{display:flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;border:1.5px solid #000;background:transparent;font-size:12px;font-family:'Cambria',Georgia,serif;color:#000;font-weight:600;cursor:pointer;transition:all .15s;}
 .fd-btn:hover,.fd-btn.on{background:#000;color:#fff;}
-.dd{position:absolute;top:calc(100% + 5px);left:0;background:rgba(255,253,245,.97);border:1px solid #E0D8C8;border-radius:12px;padding:4px;min-width:188px;z-index:100;display:none;box-shadow:0 4px 20px rgba(0,0,0,.12);backdrop-filter:blur(8px);}
+.dd{position:absolute;top:calc(100% + 5px);left:0;background:rgba(255,253,245,.97);border:1px solid #E0D8C8;border-radius:12px;padding:4px;min-width:188px;z-index:200;display:none;box-shadow:0 4px 20px rgba(0,0,0,.12);backdrop-filter:blur(8px);}
 .dd.open{display:block;}
 .dd-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-size:13px;font-family:'Cambria',Georgia,serif;color:#000;cursor:pointer;transition:background .15s;}
 .dd-item:hover{background:rgba(237,228,208,.6);}
